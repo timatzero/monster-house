@@ -1,0 +1,26 @@
+{
+  "name": "monster-house",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "@fontsource/nunito": "5.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@iwer/sem": "^2.9.2",
+    "@types/three": "0.187.0",
+    "iwer": "^2.9.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
