@@ -700,7 +700,7 @@ export function createPreviewRoom(): PreviewRoom {
   face.position.z = 0.015;
   clock.add(face);
   for (let i = 0; i < 12; i++) {
-    const tick = addBox(clock, 0.022, 0.05, 0.015, 0, 0, 0, roomMats.woodDark, { cast: false });
+    const tick = addBox(clock, 0.022, 0.05, 0.015, 0, 0, 0.03, roomMats.woodDark, { cast: false });
     const a = (i / 12) * Math.PI * 2;
     tick.position.set(Math.sin(a) * 0.2, Math.cos(a) * 0.2, 0.032);
     tick.rotation.z = -a;
