@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#15242d" />
+    <meta
+      name="description"
+      content="Monster House is a mixed reality party brawler for Meta Quest. Slap cartoon monsters, grab and throw them, and shoot fireballs with a finger gun."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Monster House — Mixed Reality Party Brawler</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Monster House game world"></canvas>
+      <div id="hurtVignette" class="hurt-vignette" aria-hidden="true"></div>
+
+      <!-- ============================= LANDING ============================= -->
+      <section id="landing" class="landing" aria-label="Monster House start screen">
+        <header class="landing__top">
+          <div class="mini-brand"><span class="brand-eye" aria-hidden="true"><i></i></span>MONSTER HOUSE</div>
+          <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.2v5.6h3.8l4.7 3.8V5.4L7.8 9.2H4Z" fill="currentColor" />
+              <path class="sound-waves" d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path class="sound-slash" d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span id="soundLabel">Sound on</span>
+          </button>
+        </header>
+
+        <main class="landing__main">
+          <div class="hero">
+            <p class="eyebrow"><span class="eyebrow__dot"></span>MIXED REALITY PARTY BRAWLER</p>
+
+            <h1 class="logo" aria-label="Monster House">
+              <span class="logo__monster">MONST<span class="logo__eye" aria-hidden="true"><i></i></span>R</span>
+              <span class="logo__house">HOUSE</span>
+            </h1>
+
+            <p class="tagline">Your house is the level.<br /><span>Your hands are the weapons.</span></p>
+            <p class="lede">
+              Cartoon monsters pop out of your furniture and charge. Slap them with your hands,
+              grab them and throw them at each other or at a wall. Make a <strong>finger gun</strong>
+              to shoot fireballs. You get 5 to start, and more for every monster you beat.
+            </p>
+
+            <div class="cta-row">
+              <button id="enterXrBtn" class="btn btn--xr" type="button" disabled>
+                <span class="btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M5 9.5h22a3 3 0 0 1 3 3v7.6a3 3 0 0 1-3 3h-5.3l-2.2-3.2a3.2 3.2 0 0 0-2.6-1.4h-1.8a3.2 3.2 0 0 0-2.6 1.4l-2.2 3.2H5a3 3 0 0 1-3-3v-7.6a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+                    <circle cx="10.5" cy="15.8" r="2.2" fill="currentColor" />
+                    <circle cx="21.5" cy="15.8" r="2.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="btn__text">
+                  <strong id="xrBtnTitle">ENTER MIXED REALITY</strong>
+                  <small id="xrBtnSub">Meta Quest · hands only</small>
+                </span>
+              </button>
+
+              <button id="playPreviewBtn" class="btn btn--preview" type="button">
+                <span class="btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M12 8.2 24 16 12 23.8V8.2Z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="btn__text">
+                  <strong>TRY PREVIEW ROOM</strong>
+                  <small>Play here in your browser</small>
+                </span>
+              </button>
+            </div>
+
+            <p id="xrNote" class="xr-note">Checking for a headset browser…</p>
+            <p id="landingError" class="landing-error" role="alert" hidden></p>
+
+            <ul class="feature-chips" aria-label="Game features">
+              <li>No controllers</li>
+              <li>Real room as the level</li>
+              <li>About 2 minutes</li>
+            </ul>
+          </div>
+
+          <aside class="how-card" aria-label="How to play">
+            <h2><span aria-hidden="true">👋</span> How to play</h2>
+            <ol class="steps">
+              <li>
+                <span class="step__num">1</span>
+                <div>
+                  <h3>Scan your room</h3>
+                  <p>Look around your floor, walls and furniture. The game turns what it finds into monster doors.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step__num">2</span>
+                <div>
+                  <h3>Slap or punch</h3>
+                  <p>Swipe your open hand or your fist at a monster when it gets close. Any fast hand hits.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step__num">3</span>
+                <div>
+                  <h3>Grab and throw</h3>
+                  <p>Close your hand on a monster to grab it. Swing and open your hand to throw it at its friends or at a wall.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step__num">4</span>
+                <div>
+                  <h3>Finger gun</h3>
+                  <p>Stick out your thumb and index finger to make a finger gun. It shoots a fireball at long range. You start with 5, and beat monsters to get more.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="how-card__foot">No controllers. No thumbsticks. Just hands.</p>
+          </aside>
+        </main>
+
+        <footer class="landing__foot">
+          <span>Best in Meta Quest Browser on Quest 2, 3, 3S or Pro.</span>
+          <span>Your camera feed stays on your headset.</span>
+        </footer>
+      </section>
+
+      <!-- ============================= PREVIEW HUD ============================= -->
+      <div id="hud" class="hud" hidden>
+        <header class="hud__top">
+          <div class="hud__left">
+            <div class="brand-chip"><span class="brand-eye brand-eye--small" aria-hidden="true"><i></i></span>MONSTER HOUSE</div>
+            <div id="hearts" class="hearts" aria-label="Hearts remaining"></div>
+            <div id="ammoPill" class="ammo-pill" aria-label="Fireballs remaining">
+              <span>FIREBALLS</span>
+              <span id="ammoPips" class="ammo-pips"></span>
+            </div>
+          </div>
+          <div class="wave-pill">
+            <span id="waveLabel">WAVE 1 / 3</span>
+            <span class="wave-pill__dot" aria-hidden="true"></span>
+            <span id="leftLabel">3 LEFT</span>
+          </div>
+          <div class="score-card">
+            <span>SCORE</span>
+            <strong id="scoreValue">0000</strong>
+          </div>
+        </header>
+
+        <div id="comboBadge" class="combo-badge" hidden>COMBO x2</div>
+
+        <div id="waveBanner" class="wave-banner" aria-live="polite">
+          <span class="wave-banner__kicker"></span>
+          <strong class="wave-banner__title"></strong>
+          <span class="wave-banner__sub"></span>
+        </div>
+
+        <div id="toast" class="toast" role="status"></div>
+
+        <div class="hud__bottom">
+          <p class="hint-line">
+            <strong>Tap a monster</strong> to slap <span aria-hidden="true">•</span>
+            <strong>Drag a monster &amp; let go</strong> to throw <span aria-hidden="true">•</span>
+            <strong>FIRE</strong> shoots a fireball
+          </p>
+          <div class="controls">
+            <button id="punchBtn" class="action-btn action-btn--punch" type="button" aria-label="Punch the nearest monster">
+              <svg class="action-btn__icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="11" y="18" width="25" height="21" rx="8" fill="currentColor" />
+                <circle cx="16" cy="17" r="5" fill="currentColor" />
+                <circle cx="23.5" cy="14.5" r="5.2" fill="currentColor" />
+                <circle cx="31" cy="16" r="5" fill="currentColor" />
+                <rect x="31" y="25" width="12" height="9" rx="4.5" fill="currentColor" transform="rotate(24 31 25)" />
+                <rect x="11" y="36" width="25" height="7" rx="3" fill="#2a1738" opacity=".28" />
+              </svg>
+              <span class="action-btn__label">SLAP</span>
+              <span class="action-btn__key">SPACE</span>
+            </button>
+
+            <div id="fireWrap" class="fire-wrap">
+              <button id="fireBtn" class="action-btn action-btn--fire" type="button" aria-label="Shoot a fireball">
+                <svg class="action-btn__icon" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M25 5c3 7 11 11.5 11 22a12 12 0 0 1-24 0c0-4.6 2-8.2 4.4-11 .5 3.2 2 5.2 4.4 6.3C21.5 16.6 22.3 10.2 25 5Z" fill="currentColor" />
+                  <path d="M25 25c2.4 3 5 5.4 5 9a5 5 0 0 1-10 0c0-3 2.2-5 5-9Z" fill="#fff2b0" opacity=".9" />
+                </svg>
+                <span class="action-btn__label">FIREBALL</span>
+                <span class="action-btn__key" id="fireBtnSub">×5</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================= END OVERLAY ============================= -->
+      <section id="endOverlay" class="end-overlay" hidden aria-label="Round results">
+        <div id="endCard" class="end-card">
+          <p id="endKicker" class="eyebrow">ROUND COMPLETE</p>
+          <h2 id="endTitle">HOUSE CLEARED!</h2>
+          <p id="endSub" class="end-sub"></p>
+          <div class="end-stats">
+            <div>
+              <span>SCORE</span>
+              <strong id="endScore">0</strong>
+              <small id="endBest">Best 0</small>
+            </div>
+            <div>
+              <span>BONKS</span>
+              <strong id="endBonks">0</strong>
+              <small id="endWave">Wave 3/3</small>
+            </div>
+            <div>
+              <span>TIME</span>
+              <strong id="endTime">0s</strong>
+              <small>in the house</small>
+            </div>
+          </div>
+          <div class="end-actions">
+            <button id="retryBtn" class="btn btn--primary" type="button">PLAY AGAIN</button>
+            <button id="menuBtn" class="btn btn--ghost" type="button">MENU</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
