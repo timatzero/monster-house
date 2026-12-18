@@ -69,7 +69,7 @@ export const GAME = {
   /** Preview: how far the auto-aim looks for a monster. */
   previewFireRange: 14,
   /** Preview: minimum view-centre match before auto-aim picks a monster. */
-  previewFireAngleCos: 0.72,
+  previewFireAimCos: 0.72,
   /** Fireballs at the start of a round. */
   startAmmo: 5,
   /** Fireballs you can hold at most. */
